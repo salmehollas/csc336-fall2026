@@ -7,10 +7,13 @@ dotenv.config();
 const app = express();
 const port = process.env.PORT || 3001;
 
+//allows the server to read JSON data sent from the React app
 app.use(express.json());
 
+//Creates a connection to the MongoDB database
 const client = new MongoClient(process.env.MONGODB_URI);
 
+// Stores the workouts collection from MongoDB
 let workoutsCollection;
 
 // connect to MongoDB before starting the server

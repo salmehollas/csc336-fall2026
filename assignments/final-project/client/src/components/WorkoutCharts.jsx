@@ -19,6 +19,7 @@ ChartJS.register(
   Legend
 );
 
+// This component creates charts to show workout progress
 function WorkoutCharts({ workouts }) {
   // Calculate total workout minutes for each category
   const categories = ["Strength", "Cardio", "Volleyball", "Other"];
@@ -29,15 +30,17 @@ function WorkoutCharts({ workouts }) {
       .reduce((total, workout) => total + Number(workout.minutes), 0);
   });
 
-  // Calculate total minutes for each date
+  // Gets all workout dates without repeating any dates
   const dates = [...new Set(workouts.map((workout) => workout.date))].sort();
 
+  // Adds up the workout minutes for each date
   const dailyMinutes = dates.map((date) => {
     return workouts
       .filter((workout) => workout.date === date)
       .reduce((total, workout) => total + Number(workout.minutes), 0);
   });
 
+  // prepares the information for the bar chart
   const barData = {
     labels: dates,
     datasets: [
@@ -48,6 +51,7 @@ function WorkoutCharts({ workouts }) {
     ]
   };
 
+  // prepares the information for the doughnut chart
   const doughnutData = {
     labels: categories,
     datasets: [

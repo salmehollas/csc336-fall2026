@@ -1,4 +1,6 @@
+// This component contains the form for adding a workout
 function WorkoutForm({ onAdd }) {
+  // gets the information entered in the form
   function handleSubmit(event) {
     event.preventDefault();
 
@@ -9,6 +11,7 @@ function WorkoutForm({ onAdd }) {
       date: event.target.date.value
     };
 
+    //send the new workout to the App component
     onAdd(workout);
     event.target.reset();
   }

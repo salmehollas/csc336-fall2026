@@ -1,3 +1,4 @@
+// Stores the workouts and the selected filters
 import { useEffect, useState } from "react";
 import WorkoutForm from "./components/WorkoutForm";
 import WorkoutList from "./components/WorkoutList";
@@ -62,6 +63,7 @@ function App() {
   // Filter workouts by category
   const categories = ["All", ...new Set(workouts.map((workout) => workout.category))];
 
+  // Shows only workouts that match the selected filters
   const filteredWorkouts = workouts.filter((workout) => {
     const categoryMatches =
       selectedCategory === "All" || workout.category === selectedCategory;
@@ -73,6 +75,7 @@ function App() {
     return categoryMatches && weekMatches;
   });
 
+  // calculates the total workout minutes
   const totalMinutes = filteredWorkouts.reduce(
     (total, workout) => total + Number(workout.minutes),
     0
